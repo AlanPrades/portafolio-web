@@ -1,10 +1,26 @@
 <script setup lang="ts">
-import { Label, type DateValue } from 'reka-ui';
-import { ref } from 'vue';
-import { toast} from 'vue-sonner';
-import { StarCheck } from '@lucide/vue';
-import { CalendarClock } from '@lucide/vue';
-import { Select } from 'reka-ui/namespaced';
+import { Label } from '@/components/ui/label'
+import { ref, watch } from 'vue';
+import { toast } from 'vue-sonner'
+import { StarCheck, Loader2, CalendarClock } from '@lucide/vue';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select'
+import { Calendar } from '@/components/ui/calendar';
+import type { DateValue } from 'reka-ui'
+import { Input } from '@/components/ui/input';
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from '@/components/ui/popover'
+import { Button } from '@/components/ui/button';
+import { Checkbox } from '@/components/ui/checkbox'
+import { getLocalTimeZone, today } from '@internationalized/date'
 
 const day = ref<DateValue>()
 
@@ -15,10 +31,10 @@ const CommissionType = ref<string>("")
 
 const isLoading = ref<boolean>(false)
 
-const submitForm = async () => {
+const sendSubmit = async () => {
     isLoading.value = true
 
-    toast(`Comision solicitada correctamente 
+    toast(`Comisión enviada correctamente 
      - Nombre: ${Name.value}  ${LastName.value}
      - Descripción: ${Description.value}
      - Tipo de comision: ${CommissionType.value}
@@ -37,7 +53,7 @@ const submitForm = async () => {
     await new Promise ((resolve) => setTimeout(resolve, 2000))
     isLoading.value = false
 
-    console.log('Comision solicitada correctamente', {
+    console.log('Solicitud de Comisión enviada', {
         día: day.value,
         nombre: Name.value,
         apellido: LastName.value,
@@ -50,6 +66,15 @@ const submitForm = async () => {
     Description.value = ""
     CommissionType.value = ""
 }
+
+const isUrgent = ref(false)
+const date = ref(undefined)
+
+const dateMinimum = today(getLocalTimeZone()).add({weeks:2})
+
+watch(isUrgent, (value) => {
+    if (!value) date.value = undefined
+})
 
 </script>
 
@@ -67,11 +92,11 @@ const submitForm = async () => {
                     <div class="w-full max-w-md mx-auto">
                         <form
                             class="space-y-6 bg-typo-yellow p-8 rounded-lg shadow-lg aspect-square"
-                            @submit.prevent="submitForm"
+                            @submit.prevent="sendSubmit"
                         >
                             <div class="space-y-3">
                                 <Label for="Name">Nombre</Label>
-                                <Input id="Name" required v-model="Name"/>
+                                <Input id="Name" required v-model="Name" class="border-yelow"/>
                             </div>
 
                             <div class="space-y-3">
@@ -103,21 +128,29 @@ const submitForm = async () => {
                                 </Select>
                             </div>
 
-                            <div class="space-y-3">
-                                <Label>Fecha de Comisión Urgente</Label>
-                                    <Popover>
+                            <div class="flex items-center gap-2">
+                                <Checkbox id="urgente" v-model="isUrgent"/> 
+                                <Label for="urgente">Fecha de Comisión Urgente (+10€ )</Label>
+                            
+                                    <Popover v-if="isUrgent">
                                         <PopoverTrigger asChild>
-                                            <Button>
+                                            <Button class="flex flex-col bg-null border-white hover:bg-typo-dark-orange items-end">
                                                 <span v-if="day">
                                                     {{ day.day}}/{{day.month }}/{{ day.year }}
                                                 </span>
-                                                <span>
-                                                    Selecciona una fecha en caso de comisión urgente
+                                                <span v-else class="text-gray">
+                                                    Selecciona una fecha
                                                 </span>
                                             </Button>
                                         </PopoverTrigger>
-                                        <PopoverContent>
-                                            <Calendar v-model="day" />
+                                        <PopoverContent class="w-auto p-0">
+                                            <Calendar 
+                                            v-model="day"
+                                            locale="is"
+                                            :min-value="dateMinimum"
+                                            :default-placeholder="dateMinimum"
+                                            initial-focus 
+                                        />
                                         </PopoverContent>
                                     </Popover>
                             </div>
