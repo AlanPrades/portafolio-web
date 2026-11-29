@@ -22,8 +22,14 @@ import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox'
 import { getLocalTimeZone, today } from '@internationalized/date'
 import { Attachment } from '@/components/ui/attachment';
+import CarrouselImages from '@/components/CarrouselImages.vue';
+
 
 const day = ref<DateValue>()
+
+const photosHeadshot = ["Karter.jpg", "Com.png", "William.jpg"]
+const photosHalfbody = ["Xilna.jpg", "Viktor.png"]
+const photosFullbody = ["BharashyFargus.png", "Comi.png", "Fargus.png", "Halita.png", "Typo.jpg"]
 
 const Name = ref<string>("")
 const Email = ref<string>("")
@@ -176,8 +182,40 @@ watch(isUrgent, (value) => {
                 </div>
             </section>
 
-            <section id="Examples" class="w-full min-h-screen py-12 bg-typo-black order-1 md:order-2 md:w-[65%] xl:w-[70%]">
-                <div class="">
+            <section id="Examples" class="w-full min-h-screen p-15 bg-typo-black order-1 md:order-2 md:w-[65%] xl:w-[70%]">
+                <h2 class="text-typo-light-yellow text-center text-4xl mb-8">Ejemplos de resultados</h2>
+                
+                <div id="carousel" class="w-full max-w-4xl mx-auto flex flex-col gap-25 justify-center">
+                    <div>
+                        <h3 class="text-3xl text-typo-light-yellow text-center "> Busto </h3>
+                        <CarrouselImages
+                            :photos="photosHeadshot"
+                            basePath="/images/Commissions"
+                            :autoplay-delay="5000"
+                        />
+                        <p class="text-typo-light-yellow/50 text-right">*Generalmente, una comisión de Busto se realizará en un formato cuadrado, de no haber sido especificado otro formato.</p>
+                        <p class="text-typo-light-yellow/50 text-right">*Un segundo personaje tendrá una tasa adicional del 25%</p>
+                    </div>
+                    
+                    <div>
+                        <h3 class="text-3xl text-typo-light-yellow text-center "> Medio Cuerpo </h3>
+                        <CarrouselImages
+                            :photos="photosHalfbody"
+                            basePath="/images/Commissions"
+                            :autoplay-delay="5000"
+                        />
+                        <p class="text-typo-light-yellow/50 text-right">*Una comisión de medio cuerpo puede variar desde la cintura, a la cadera hasta por encima de las rodillas.</p>
+                    </div>
+
+                    <div>
+                        <h3 class="text-3xl text-typo-light-yellow text-center "> Cuerpo entero </h3>
+                        <CarrouselImages
+                            :photos="photosFullbody"
+                            basePath="/images/Commissions"
+                            :autoplay-delay="5000"
+                        />
+                        <p class="text-typo-light-yellow/50 text-right">*Cada animal adicional tiene una tasa adicional que puede variar según su complejidad</p>
+                    </div>
                 </div>
             </section>
         </div>
@@ -227,4 +265,10 @@ watch(isUrgent, (value) => {
         font-display: block;
     }
 
+    .carousel {
+        width: 100%;
+        max-width: 576px;
+    }
+
+    
 </style>
