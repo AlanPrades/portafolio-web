@@ -1,51 +1,61 @@
 <script setup lang="ts">
 import { Button } from '@/components/ui/button'
+import { QuestionMark } from '@lucide/vue'
 
 </script>
 
 <template>
 
   <body>
-    <div class= "bg-typo-light-yellow h-screen w-screen">
+    <div class= "RobFont bg-typo-light-yellow min-h-screen w-full flex flex-col mx-auto">
 
       <header class= "bg-typo-yellow w-screen h-40 space-y-5">
         <h1 class="text-5xl text-typo-light-yellow font-bold text-center pt-10">
           TypoPhobik
         </h1>
 
-        <div class="z-10 flex justify-around">
-          <Button variant="home" class="mr-5">
-            <RouterLink to="/typophobik">About me</RouterLink>
+        <div class="flex justify-around">
+          <Button variant="home" class="mr-5 font-bold">
+            <RouterLink to="/">Sobre mí</RouterLink>
           </Button>
 
-          <Button variant="home" class="mr-5">
-            <RouterLink to="/commissions">Commissions</RouterLink>
+          <Button variant="home" class="mr-5 font-bold">
+            <RouterLink to="typophobik/Comisiones">Comisiones</RouterLink>
           </Button>
 
-          <Button variant="home" class="mr-5">
-            <RouterLink to="/updates">Updates</RouterLink>
+          <Button variant="home" class="mr-5 font-bold">
+            <RouterLink to="/updates">Lo último</RouterLink>
           </Button>
 
-          <Button variant="home" class="mr-5">
+          <Button variant="home" class="mr-5 font-bold">
             <RouterLink to="/Portfolio">Portfolio</RouterLink>
           </Button>
         </div>
       </header>
 
-      <main class="pb-15">
-          <div>
-            
+      <main class="flex-1 pb-15">
+          <h2 class="text-5xl text-typo-yellow font-bold text-center mt-20">Sobre mí</h2>
+          <div id="context" class="mt-8 px-20 lg:px-40 2xl:px-100">
+            <p class="text-[20px]">¡Hola! Soy <span class="font-bold">TypoPhobik</span>, ilustrador digital estudiante de Bellas Artes en la Universitat Politècnica de València (UPV). Mi formación me ha dado una base en dibujo, anatomía, color y composición, y la aplico a hacer lo que más me gusta:</p>
+            <p class="text-[20px]">Dar a vida a mis <span class="font-bold">personajes originales</span> mediante diferentes proyectos de formatos variados.</p>
+            <p class="text-[20px]">Mi estilo se caracteriza sobre todo por sus colores llamativos, con detalles como son las texturas, tramados y luces fantasía.</p>
+            <p class="text-[20px]">Trabajo en digital con <span class="font-bold">Clip Studio Paint</span> para las comisiones e ilustraciones online. Pero también podrás encontrar en mis redes sociales las ilustraciones que hago en mi sketchbook.</p>
+
+            <p class="text-[20px]">Si tienes una idea que te gustaría plasmar en mi estilo, eres bienvenido a <span class="font-bold">rellenar el formulario o contactarme en redes para comisionarme</span>, ¡me encantaría convertir tus ideas en una realidad!*</p>
           </div>
       </main>
 
       
-      <footer class="absolute bottom-5 left-5 leading-tight">
-          <div>
-            <strong class="text-typo-orange"> All rights reserved </strong>
+      <footer class="flex justify-between items-end ml-5 mb-5 leading-tight">
+          <div class="flex flex-col items-start">
+            <strong class="text-typo-orange"> Todos los derechos reservados </strong>
+            <small class="text-gray-500"> Esta página web fue hecha por Alan "TypoPhobik" Prades</small>
           </div>
-          <small class="text-gray-500"> This website was done by Alan "TypoPhobik" Prades</small>
       </footer>
-      
+
+      <Button class="bg-typo-yellow/75 hover:bg-typo-yellow p-2.5 rounded-full fixed bottom-10 right-10 md:scale-150 md:hover:scale-200 lg:scale-175 lg:hover:scale-250 cursor-pointer">
+        <RouterLink to="/FAQ"> <QuestionMark/> </RouterLink>
+      </Button>
 
     </div>
   
@@ -55,5 +65,9 @@ import { Button } from '@/components/ui/button'
 
 
 <style scoped>
+
+.RobFont {
+  font-family: Roboto, sans-serif;
+}
 
 </style>
