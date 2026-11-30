@@ -10,7 +10,7 @@ import { QuestionMark } from '@lucide/vue'
     <div class= "RobFont bg-typo-light-yellow min-h-screen w-full flex flex-col mx-auto">
 
       <header class= "bg-typo-yellow w-screen h-40 space-y-5">
-        <h1 class="text-5xl text-typo-light-yellow font-bold text-center pt-10">
+        <h1 class="text-6xl text-typo-light-yellow font-black text-center pt-8">
           TypoPhobik
         </h1>
 
@@ -53,7 +53,7 @@ import { QuestionMark } from '@lucide/vue'
           </div>
       </footer>
 
-      <Button class="bg-typo-yellow/75 hover:bg-typo-yellow p-2.5 rounded-full fixed bottom-10 right-10 md:scale-150 md:hover:scale-200 lg:scale-175 lg:hover:scale-250 cursor-pointer">
+      <Button class="bg-typo-yellow/75 hover:bg-typo-yellow p-2.5 rounded-full fixed bottom-10 right-10 scale-150 hover:scale-200 lg:scale-175 lg:hover:scale-250 cursor-pointer">
         <RouterLink to="/FAQ"> <QuestionMark/> </RouterLink>
       </Button>
 

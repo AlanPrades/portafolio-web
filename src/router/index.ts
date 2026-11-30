@@ -4,7 +4,6 @@ import Commissions from "@/pages/comissions/Commissions.vue";
 import Portfolio from "@/pages/Portfolio/Portfolio.vue";
 import FAQ from "@/pages/Preguntas Frecuentes/FAQ.vue";
 import { createRouter, createWebHashHistory } from "vue-router";
-import TOS from "@/pages/Terminos y Condiciones/TOS.vue";
 
 
 export const router = createRouter({
@@ -35,11 +34,6 @@ export const router = createRouter({
       path: '/FAQ',
       name: 'FAQ',
       component: FAQ
-    },
-    {
-      path: '/TerminosyCondiciones',
-      name: 'TOS',
-      component: TOS
     },
     {
       path: '/:patchMatch(.*)',
