@@ -7,28 +7,26 @@ import { QuestionMark } from '@lucide/vue'
 <template>
 
   <body>
-    <div class= "RobFont bg-typo-light-yellow min-h-screen w-full flex flex-col mx-auto">
+    <div class= "Home bg-typo-light-yellow min-h-screen w-full flex flex-col mx-auto">
 
       <header class= "bg-typo-yellow w-screen h-40 space-y-5">
-        <h1 class="text-6xl text-typo-light-yellow font-black text-center pt-8">
-          TypoPhobik
-        </h1>
+        <h1 class="text-6xl text-typo-light-yellow font-black text-center pt-8">TypoPhobik</h1>
 
         <div class="flex justify-around">
-          <Button variant="home" class="mr-5 font-bold">
-            <RouterLink to="/">Sobre mí</RouterLink>
+          <Button variant="home" class="mr-5 font-bold hover:">
+            <RouterLink to="/" class="text-[25px]">Sobre mí</RouterLink>
           </Button>
 
           <Button variant="home" class="mr-5 font-bold">
-            <RouterLink to="typophobik/Comisiones">Comisiones</RouterLink>
+            <RouterLink to="typophobik/Comisiones" class="text-[25px]">Comisiones</RouterLink>
           </Button>
 
           <Button variant="home" class="mr-5 font-bold">
-            <RouterLink to="/updates">Lo último</RouterLink>
+            <RouterLink to="/updates" class="text-[25px]">Lo último</RouterLink>
           </Button>
 
           <Button variant="home" class="mr-5 font-bold">
-            <RouterLink to="/Portfolio">Portfolio</RouterLink>
+            <RouterLink to="/Portfolio" class="text-[25px]">Portfolio</RouterLink>
           </Button>
         </div>
       </header>
@@ -66,7 +64,7 @@ import { QuestionMark } from '@lucide/vue'
 
 <style scoped>
 
-.RobFont {
+.Home {
   font-family: Roboto, sans-serif;
 }
 

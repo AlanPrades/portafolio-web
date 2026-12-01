@@ -41,11 +41,11 @@ const props = withDefaults(defineProps<Props>(), {
         <CarouselContent>
             <CarouselItem v-for="(photo, index) in props.photos" :key="index">
                 <div class="p-1 h-full">
-                <Card class="border-none bg-transparent p-0 h-full flex">
+                <Card class="border-none bg-transparent  h-full flex">
                     <CardContent class="p-0 h-full flex items-center justify-center">
                     <img
                         :src="`${props.basePath}/${photo}`"
-                        class="w-full h-auto object-contain"
+                        class="max-h-[70vh] w-auto mx-auto object-contain"
                         :alt="`Imagen ${index + 1} de Commissions`"
                     >
                     </CardContent>

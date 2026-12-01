@@ -1,8 +1,9 @@
 <script setup lang="ts">
+import TermsText from '@/components/TermsText.vue'
 import { Label } from '@/components/ui/label'
 import { ref, watch } from 'vue';
 import { toast } from 'vue-sonner'
-import { StarCheck, Loader2, CalendarClock } from '@lucide/vue';
+import { Loader2, CalendarClock, DoorClosed, DoorOpen } from '@lucide/vue';
 import {
   Select,
   SelectContent,
@@ -21,8 +22,16 @@ import {
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox'
 import { getLocalTimeZone, today } from '@internationalized/date'
-import { Attachment } from '@/components/ui/attachment';
 import CarrouselImages from '@/components/CarrouselImages.vue';
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from '@/components/ui/dialog'
+import { ScrollArea } from '@/components/ui/scroll-area'
 
 
 const day = ref<DateValue>()
@@ -84,19 +93,25 @@ watch(isUrgent, (value) => {
     if (!value) date.value = undefined
 })
 
+
+
 </script>
 
 <template>
-    <div id="Commissions">
-        <div class= " bg-typo-yellow w-screen h-30 space-y-5">
-            <header id="title" class="md:text-center text-5xl text-typo-light-yellow font-bold text-center pt-7">TypoPhobik</header>
+    <div class="Comissions">
+        <div class= "relative bg-typo-yellow w-screen h-30 space-y-5">
+            <a href="/" class="group size-10">
+                <DoorClosed class="absolute size-10 m-2 group-hover:hidden text-typo-orange"/>
+                <DoorOpen class="absolute hidden size-12 m-2 group-hover:block text-typo-dark-orange "/>
+            </a>
+            <header id="title" class="md:text-center text-6xl text-typo-light-yellow font-black text-center pt-8">TypoPhobik</header>
         </div>
 
         <div class="flex flex-col md:flex-row">
 
-            <section id="Form" class=" w-full min-h-screen py-12 bg-typo-light-yellow order-2 md:order-1 md:w-[35%] xl:w-[30%]">
+            <section class=" w-full min-h-screen py-12 bg-typo-light-yellow order-2 md:order-1 md:w-[35%] xl:w-[30%]">
             
-                <div class="container mx-auto max-h-5xl px-4">
+                <div class="container mx-auto max-h-5xl px-4 md:sticky md:top-6 md:h-screen md:overflow-y-auto">
 
                     <h2 class="text-3xl font-bold text-typo-orange mb-8 text-center hover:text-orange-600">Solicita una comisón</h2>
                         <div class="w-full max-w-md mx-auto">
@@ -165,8 +180,33 @@ watch(isUrgent, (value) => {
                                         </Popover>
                                 </div>
 
+                                <div class="flex items-center gap-2">
+                                    <Checkbox id="accept"/>
+                                    <p class="text-typo-dark-orange font-black ">
+                                        <label for="accept">He leído y acepto</label>
 
+                                        <Dialog>
+                                            <DialogTrigger as-child>
+                                                <span role="button" class=" underline">
+                                                    TÉRMINOS Y CONDICIONES
+                                                </span>
+                                            </DialogTrigger>
 
+                                            <DialogContent class="lg:max-w-5xl text-sm bg-typo-light-yellow">
+                                                <DialogHeader>
+                                                    <DialogTitle>Términos y Condiciones</DialogTitle>
+                                                    <DialogDescription>Léelos antes de enviar tu solicitud.</DialogDescription>
+                                                </DialogHeader>
+                                                <ScrollArea class="h-125 w-[]">
+                                                    <TermsText/>
+                                                </ScrollArea>
+                                            </DialogContent>
+                                        </Dialog>
+
+                                        <label for="accept">de uso</label>
+                                    </p>
+                                </div>
+                                
                                 <Button
                                     type="submit"
                                     class="font-bold w-full p-2 mb-8 text-typo-light-yellow bg-typo-orange hover:bg-typo-dark-orange text-center rounded-xl"
@@ -217,6 +257,13 @@ watch(isUrgent, (value) => {
                         <p class="text-typo-light-yellow/50 text-right">*Cada animal adicional tiene una tasa adicional que puede variar según su complejidad</p>
                     </div>
                 </div>
+
+                <section id="tos">
+                    <h2></h2>
+                
+                </section>
+
+
             </section>
         </div>
     </div>
@@ -224,9 +271,11 @@ watch(isUrgent, (value) => {
 
 <style scoped>
 
-    .Commissions {
-        font-family: Oswald;
+    .Comissions {
+        font-family: Roboto, sans-serif;
     }
+
+    
 
     input {
     width: 100%;
