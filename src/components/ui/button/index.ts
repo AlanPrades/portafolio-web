@@ -21,7 +21,7 @@ export const buttonVariants = cva(
         link: "text-primary underline-offset-4 hover:underline",
         home: "bg-none text-[25px] text-typo-dark-orange hover:text-typo-light-yellow hover:scale-125",
         updates: "bg-none, text-[25px] text-typo-dark-orange hover:text-typo-yellow hover:scale-125",
-        commissions: "",
+        socials: "bg-typo-yellow text-typo-dark-orange font-bold size-50 text-[25px] hover:bg-typo-black hover:text-typo-orange",
       },
       size: {
         "default": "h-9 px-4 py-2 has-[>svg]:px-3",

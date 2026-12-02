@@ -21,7 +21,7 @@ export const router = createRouter({
       component: Commissions
     },
     {
-      path: '/Updates',
+      path: '/RedesSociales',
       name: 'Lo último',
       component: Updates
     },

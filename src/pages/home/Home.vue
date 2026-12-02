@@ -22,7 +22,7 @@ import { QuestionMark } from '@lucide/vue'
           </Button>
 
           <Button variant="home" class="mr-5 font-bold">
-            <RouterLink to="/updates">Lo último</RouterLink>
+            <RouterLink to="/RedesSociales">Redes Sociales</RouterLink>
           </Button>
 
           <Button variant="home" class="mr-5 font-bold">
