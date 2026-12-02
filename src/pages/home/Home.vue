@@ -13,8 +13,8 @@ import { QuestionMark } from '@lucide/vue'
         <h1 class="text-6xl text-typo-light-yellow font-black text-center pt-8">TypoPhobik</h1>
 
         <div class="flex justify-around">
-          <Button variant="home" class="mr-5 font-bold hover:">
-            <RouterLink to="/" class="text-[25px]">Sobre mí</RouterLink>
+          <Button class="mr-5 font-bold bg-typo-orange hover:bg-typo-orange text-typo-light-yellow">
+            <Label class="text-[25px]">Sobre mí</Label>
           </Button>
 
           <Button variant="home" class="mr-5 font-bold">

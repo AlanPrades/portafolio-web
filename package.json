@@ -12,7 +12,7 @@
   },
   "dependencies": {
     "@fontsource/roboto": "^5.3.0",
-    "@lucide/vue": "^1.85.0",
+    "@lucide/vue": "^1.86.0",
     "@tailwindcss/vite": "^4.3.5",
     "@vueuse/core": "^15.1.0",
     "class-variance-authority": "^0.7.1",
