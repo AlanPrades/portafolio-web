@@ -10,7 +10,7 @@
     } from '@/components/ui/card'
     import { ref } from 'vue';
 
-    const commissionsOpen = ref(true) 
+    const commissionsOpen = ref(false) 
     const updates = [                   //HACER UNA PESTAÑA APARTE
         {date: '31 dic 2026', title: 'Sorteo Navideño', text:'Los 5 primeros en contactarme en contactarme con su nickname, un OC propio y una buena referencia, ganará una comisión completamente gratuita. VENGA CORRER CORRER'},
         {date: '02 dic 2026', title: 'Nueva web', text:'¡Estrenando página!'},
@@ -52,7 +52,7 @@
                             <span class=" inline-flex items-center gap-2 font-bold">
                                 <span 
                                     class="h-5 w-5 rounded-full" 
-                                    :class="commissionsOpen ? 'bg-green-700 animate-pulse' : 'bg-red-500'">
+                                    :class="commissionsOpen ? 'bg-green-700 animate-pulse' : 'bg-red-600'">
                                 </span>
                                 {{commissionsOpen ? 'Comisiones Abiertas':'Comisiones Cerradas'}}
                             </span>

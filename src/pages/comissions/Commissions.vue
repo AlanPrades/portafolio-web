@@ -163,17 +163,14 @@ watch(isUrgent, (value) => {
                   v-model="Description"
                   placeholder="Describe un resumen de tu pedido..."
                   :rows="6"
-                  class="text-typo-black"
+                  class="text-typo-black placeholder:text-typo-black/50 focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:border-transparent"
                 />
               </div>
 
               <div class="space-y-3">
                 <Select required v-model="CommissionType">
-                  <SelectTrigger class="text-typo-black/80 text-[16px]">
-                    <SelectValue
-                      placeholder="Selecciona el tipo"
-                      class="placeholder:typo-black placeholder:opacity-30"
-                    />
+                  <SelectTrigger class="placeholder:text-typo-black/50 data-[placeholder]:text-typo-black/50 text-[16px]">
+                    <SelectValue placeholder="Selecciona el tipo" />
                   </SelectTrigger>
                   <SelectContent class="rounded-xl bg-typo-light-yellow text-typo-orange">
                     <SelectItem

@@ -37,7 +37,8 @@ import {DoorClosed, DoorOpen} from '@lucide/vue'
                     <p class="answer">Permito únicamente hacer "fanart" (o incluso fanfics, quién sabe) de ellos. No permito la alimentación de mi arte para la IA, el uso comercial de ellos, ni la apropiación de sus diseños o historias.</p>
 
                 <h3 class="question">¿Cómo contacto contigo?</h3>
-                    <p class="answer">En caso de comisiones, tienes la opción de solicitarmelo en el formulario: <RouterLink to="/typophobik/Comisiones" class="font-extrabold"> Solicita una Comisión</RouterLink> Puedes encontrarme como typophobik en diferentes plataformas: Instagram, Twitter, Tumblr, Patreon, Kofi... También puedes contactarme por mi correo typophobik@gmail.com </p>
+                    <p class="answer">En caso de comisiones, tienes la opción de solicitarmelo en el formulario: <RouterLink to="/typophobik/Comisiones" class="font-extrabold"> Solicita una Comisión</RouterLink> 
+                    <RouterLink to="/RedesSociales" class="underline"> Puedes encontrarme como typophobik en diferentes plataformas: Instagram, Twitter, Tumblr, Patreon, Kofi... También puedes contactarme por mi correo typophobik@gmail.com </RouterLink></p>
             
             </section> 
         
