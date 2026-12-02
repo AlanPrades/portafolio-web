@@ -3,7 +3,7 @@ import TermsText from "@/components/TermsText.vue";
 import { Label } from "@/components/ui/label";
 import { ref, watch } from "vue";
 import { toast } from "vue-sonner";
-import { Loader2, DoorClosed, DoorOpen } from "@lucide/vue";
+import { Loader2, StarCheck } from "@lucide/vue";
 import {
   Select,
   SelectContent,
@@ -55,6 +55,7 @@ const sendSubmit = async () => {
     toast("Debes aceptar los términos y condiciones", {
       duration: 4000,
       position: "top-right",
+      icon: StarCheck,
       style: { background: "#ffffdb", color: "#F3A712", opacity:"90%", },
     });
     return;
@@ -70,6 +71,7 @@ const sendSubmit = async () => {
      {
         duration: 4000,
         position: "top-right",
+        icon: StarCheck,
         style: {
           background: "#ffffdb",
           color: "#F3A712",
@@ -106,37 +108,44 @@ watch(isUrgent, (value) => {
 
 <template>
   <div class="Comissions">
-    <div class="relative bg-typo-yellow w-screen h-30 space-y-5">
-      <a href="/" class="group fixed top left-4 size-10 z-50 ">
-        <DoorClosed class="absolute size-15 m-2 group-hover:hidden text-typo-orange" />
-        <DoorOpen class="absolute hidden size-18 m-2 group-hover:block text-typo-dark-orange"
-        />
-      </a>
-      <header
-        id="title"
-        class="md:text-center text-6xl text-typo-light-yellow font-black text-center pt-8"
-      >
-        TypoPhobik
-      </header>
-    </div>
+      
+    <header class= "bg-typo-yellow w-screen h-40 space-y-5">
+      <h1 class="text-6xl text-typo-light-yellow font-black text-center pt-8">TypoPhobik</h1>
+
+      <div class="flex justify-around">
+        <Button variant="home" class="mr-5 font-bold">
+          <RouterLink to="/" class="text-[25px]">Sobre mí</RouterLink>
+        </Button>
+
+        <Button class="mr-5 font-bold bg-typo-orange hover:bg-typo-orange text-typo-light-yellow">
+          <Span class="text-[25px]">Comisiones</Span>
+        </Button>
+
+        <Button variant="home" class="mr-5 font-bold">
+          <RouterLink to="/updates">Lo último</RouterLink>
+        </Button>
+
+        <Button variant="home" class="mr-5 font-bold">
+          <RouterLink to="/Portfolio" class="text-[25px]">Portfolio</RouterLink>
+        </Button>
+      </div>
+    </header>
 
     <div class="flex flex-col md:flex-row">
-      <section
-        class="w-full min-h-screen py-12 bg-typo-light-yellow order-2 md:order-1 md:w-[35%] xl:w-[30%]"
-      >
-        <div
-          class="container mx-auto max-h-5xl px-4 md:sticky md:top-6 md:h-screen md:overflow-y-auto"
-        >
-          <h2
-            class="pt-15 text-3xl font-bold text-typo-orange mb-8 text-center hover:text-orange-600"
-          >
+
+      <section class="w-full min-h-screen bg-typo-light-yellow order-2 md:order-1 md:w-[35%] xl:w-[30%]">
+        <div class="container flex flex-col mx-auto max-h-5xl px-4 md:sticky md:top-8 py-6 md:h-screen md:overflow-y-auto mt-5 items-center">
+
+          <h2 class="text-3xl font-bold text-typo-orange mb-2 text-center hover:text-orange-600">
             Solicita una comisón
           </h2>
+
           <div class="w-full max-w-md mx-auto">
             <form
               class="space-y-6 bg-typo-yellow p-5 rounded-lg shadow-xl shadow-typo-orange aspect-square"
               @submit.prevent="sendSubmit"
             >
+
               <div class="space-y-3">
                 <Label for="Name">Nombre o Nick</Label>
                 <Input id="Name" required v-model="Name" class="border-yelow" />

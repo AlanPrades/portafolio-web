@@ -14,19 +14,19 @@ import { QuestionMark } from '@lucide/vue'
 
         <div class="flex justify-around">
           <Button class="mr-5 font-bold bg-typo-orange hover:bg-typo-orange text-typo-light-yellow">
-            <Label class="text-[25px]">Sobre mí</Label>
+            <Span class="text-[25px]">Sobre mí</Span>
           </Button>
 
           <Button variant="home" class="mr-5 font-bold">
-            <RouterLink to="typophobik/Comisiones" class="text-[25px]">Comisiones</RouterLink>
+            <RouterLink to="typophobik/Comisiones">Comisiones</RouterLink>
           </Button>
 
           <Button variant="home" class="mr-5 font-bold">
-            <RouterLink to="/updates" class="text-[25px]">Lo último</RouterLink>
+            <RouterLink to="/updates">Lo último</RouterLink>
           </Button>
 
           <Button variant="home" class="mr-5 font-bold">
-            <RouterLink to="/Portfolio" class="text-[25px]">Portfolio</RouterLink>
+            <RouterLink to="/Portfolio">Portfolio</RouterLink>
           </Button>
         </div>
       </header>
