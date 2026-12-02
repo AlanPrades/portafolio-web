@@ -108,8 +108,8 @@ watch(isUrgent, (value) => {
   <div class="Comissions">
     <div class="relative bg-typo-yellow w-screen h-30 space-y-5">
       <a href="/" class="group fixed top left-4 size-10 z-50 ">
-        <DoorClosed class="absolute size-10 m-2 group-hover:hidden text-typo-orange" />
-        <DoorOpen class="absolute hidden size-12 m-2 group-hover:block text-typo-dark-orange"
+        <DoorClosed class="absolute size-15 m-2 group-hover:hidden text-typo-orange" />
+        <DoorOpen class="absolute hidden size-18 m-2 group-hover:block text-typo-dark-orange"
         />
       </a>
       <header
@@ -128,7 +128,7 @@ watch(isUrgent, (value) => {
           class="container mx-auto max-h-5xl px-4 md:sticky md:top-6 md:h-screen md:overflow-y-auto"
         >
           <h2
-            class="pt-8 text-3xl font-bold text-typo-orange mb-8 text-center hover:text-orange-600"
+            class="pt-15 text-3xl font-bold text-typo-orange mb-8 text-center hover:text-orange-600"
           >
             Solicita una comisón
           </h2>
